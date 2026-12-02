@@ -1,97 +1,99 @@
 # Kekkai-Adblock
 
-Kekkai-Adblock est une extension pour Chrome, Edge et Brave (Manifest V3) qui bloque les publicités, les popups et les redirections forcées sur les sites de streaming.
+**English** | [Français](README.fr.md)
 
-## Sommaire
+Kekkai-Adblock is a Manifest V3 extension for Chrome, Edge, and Brave. It blocks ads, popups, and forced redirects on streaming websites.
 
-- [Fonctionnalités](#fonctionnalités)
+## Table of contents
+
+- [Features](#features)
 - [Installation](#installation)
-- [Démarrage rapide](#démarrage-rapide)
-- [Dépannage](#dépannage)
-- [Organisation du projet](#organisation-du-projet)
-- [Pistes d’évolution](#pistes-dévolution)
+- [Quick start](#quick-start)
+- [Troubleshooting](#troubleshooting)
+- [Project structure](#project-structure)
+- [Tests](#tests)
+- [Future improvements](#future-improvements)
 
-## Fonctionnalités
+## Features
 
-### Protection contre les publicités et redirections
+### Ad and redirect protection
 
-| Protection | Fonctionnement |
+| Protection | How it works |
 |---|---|
-| Requêtes publicitaires | Bloquées partout avec `declarativeNetRequest` : environ 80 régies (Adsterra, PopAds, ExoClick, Propeller, Monetag, etc.) et une liste personnalisable |
-| Popups et ouvertures forcées | Sur les sites protégés, les appels à `window.open`, y compris depuis les nouvelles iframes, sont neutralisés s’ils mènent hors du site |
-| Clics et liens forcés | Les appels à `a.click()` et `dispatchEvent`, les liens pièges et les calques invisibles sont bloqués ou supprimés |
-| Redirections JavaScript | La Navigation API annule les navigations non déclenchées par l’utilisateur |
-| Onglets publicitaires | Un onglet publicitaire qui s’ouvre malgré tout est fermé et l’extension revient à l’onglet précédent |
-| Activité | Le popup affiche les blocages pour aider à repérer les faux positifs |
+| Ad requests | Blocked everywhere with `declarativeNetRequest`: around 80 ad networks (Adsterra, PopAds, ExoClick, Propeller, Monetag, and more), plus a customizable list |
+| Popups and forced windows | On protected websites, `window.open` calls—including calls from new iframes—are blocked when they lead off-site |
+| Forced clicks and links | Programmatic `a.click()` and `dispatchEvent` calls, trap links, and invisible overlays are blocked or removed |
+| JavaScript redirects | The Navigation API cancels navigations that were not initiated by the user |
+| Advertising tabs | If an ad tab still opens, it is closed and the extension returns to the previous tab |
+| Activity log | The popup shows blocked actions to help identify false positives |
 
-### Outils pour les lecteurs vidéo
+### Video player tools
 
-| Outil | Fonctionnement |
+| Tool | How it works |
 |---|---|
-| Détection du lecteur | Après le lancement d’un épisode, le popup peut proposer de protéger le domaine du lecteur. « Ce n’est pas le lecteur » permet de passer au domaine suivant |
-| Masquage d’éléments | Clique sur **Masquer un élément** puis sur l’élément à retirer. Utilise la flèche vers le haut pour sélectionner son parent ou Échap pour annuler |
-| Passage de l’opening | Un bouton apparaît sur la vidéo pendant les six premières minutes. La touche **O** permet aussi de passer 85 secondes ; l’action peut être annulée |
-| Reprise de lecture | La position est mémorisée pour un maximum de 300 épisodes et une option **Reprendre** est proposée à la réouverture |
+| Player detection | After an episode starts, the popup can suggest protecting the player's domain. Select **Not the player** to move on to the next domain |
+| Element picker | Select **Hide an element**, then click the element to remove. Use the up arrow to select its parent, or Esc to cancel |
+| Skip opening | A button appears over the video during the first six minutes. Press **O** to skip 85 seconds at any time; the action can be undone |
+| Resume playback | Playback position is saved for up to 300 episodes, and a **Resume** option is offered when you return |
 
-Les outils vidéo fonctionnent également dans les lecteurs intégrés depuis un autre domaine, à condition que la page parente soit protégée.
+Video tools also work in players embedded from another domain, as long as the parent page is protected.
 
-### Options supplémentaires
+### Additional protections and options
 
-Dans **Paramètres**, tu peux aussi :
+Notification permission requests are always blocked on protected websites.
 
-- bloquer en permanence les demandes d’autorisation de notifications sur les sites protégés ;
-- contourner certains anti-adblocks en remplaçant les scripts publicitaires par des leurres et en retirant les fenêtres « Désactive ton bloqueur ».
+In **Settings**, you can also bypass some anti-adblock scripts by replacing ad scripts with stubs and removing “Disable your ad blocker” messages.
 
 ## Installation
 
-1. Ouvre la page des extensions de ton navigateur :
-   - Chrome : `chrome://extensions`
-   - Edge : `edge://extensions`
-   - Brave : `brave://extensions`
-2. Active le **Mode développeur**.
-3. Clique sur **Charger l’extension non empaquetée** et sélectionne le dossier du projet `kekkai-adblock`.
-4. Épingle l’icône du bouclier dans la barre d’outils pour accéder rapidement au popup.
+1. Open your browser's extensions page:
+   - Chrome: `chrome://extensions`
+   - Edge: `edge://extensions`
+   - Brave: `brave://extensions`
+2. Enable **Developer mode**.
+3. Select **Load unpacked** and choose the `kekkai-adblock` project folder.
+4. Pin the shield icon to your toolbar for quick access to the popup.
 
-Après une modification du code, recharge l’extension avec le bouton d’actualisation de sa carte. Recharge ensuite la page concernée si nécessaire.
+After changing the code, reload the extension from its card. Reload the affected page if needed.
 
-## Démarrage rapide
+## Quick start
 
-1. Ouvre un site de streaming et clique sur l’icône de Kekkai.
-2. Active **Protection sur ce site**. La protection est appliquée immédiatement, sans recharger la page.
-3. Pour activer ou désactiver rapidement la protection du site actuel, utilise **Alt+Maj+K**. Le raccourci peut être modifié dans `chrome://extensions/shortcuts`.
-4. Consulte **Activité** dans le popup pour voir les blocages. Les exceptions des paramètres s’appliquent aux requêtes réseau, pas aux popups ni aux redirections externes.
+1. Open a streaming website and click the Kekkai-Adblock icon.
+2. Turn on **Protection on this site**. Protection takes effect immediately without reloading the page.
+3. Use **Alt+Shift+K** to quickly toggle protection for the current site. You can change this shortcut at `chrome://extensions/shortcuts`.
+4. Check **Activity** in the popup to see blocked actions. Domain exceptions in Settings apply to network requests, not to popups or external redirects.
 
-## Dépannage
+## Troubleshooting
 
-- **Un lien ou une redirection externe est bloqué** : c’est le comportement de protection attendu. Les exceptions de domaine autorisent les requêtes réseau, mais ne permettent pas les popups ou redirections externes.
-- **Le lecteur redirige vers un domaine miroir** : active aussi la protection pour ce domaine.
-- **Un site ne fonctionne plus correctement** : désactive **Protection sur ce site**. Le blocage des requêtes publicitaires reste actif sur les autres sites ; si une règle réseau est en cause, autorise le domaine concerné.
+- **An external link or redirect is blocked:** This is expected protection behavior. Domain exceptions allow network requests, but do not allow external popups or redirects.
+- **The player redirects to a mirror domain:** Enable protection for that domain as well.
+- **A website stops working correctly:** Turn off **Protection on this site**. Ad request blocking remains active on other websites; if a network rule is causing the issue, allow the relevant domain in Settings.
 
-## Organisation du projet
+## Project structure
 
-- `manifest.json` : configuration de l’extension et permissions.
-- `domain-utils.js` : normalisation et comparaison des domaines, partagées par le service worker et les scripts.
-- `background.js` : service worker, gestion des onglets publicitaires, des redirections, des scripts et des règles personnalisées.
-- `rules/ads.json` : règles statiques de blocage des régies publicitaires.
-- `rules/antiadblock.json` : redirections vers les scripts leurres.
-- `content/guard-main.js` : protections dans le contexte de la page, notamment `window.open`, les clics forcés et la Navigation API.
-- `content/guard-isolated.js` : gestion des calques pièges, du masquage d’éléments et du relais des statistiques.
-- `content/cosmetic.css` : masquage des emplacements publicitaires courants.
-- `content/video.js` : passage de l’opening et reprise de lecture.
-- `stubs/` : scripts leurres pour `adsbygoogle`, GPT et FuckAdBlock.
-- `popup/` : interface de l’extension.
-- `icons/` : icônes de l’extension.
+- `manifest.json`: extension configuration and permissions.
+- `domain-utils.js`: shared domain normalization and matching utilities.
+- `background.js`: service worker for ad tabs, redirects, content scripts, and custom rules.
+- `rules/ads.json`: static ad network blocking rules.
+- `rules/antiadblock.json`: redirects to ad-blocker stubs.
+- `content/guard-main.js`: page-context protections, including `window.open`, forced clicks, and the Navigation API.
+- `content/guard-isolated.js`: trap overlays, element picker, and blocking activity reporting.
+- `content/cosmetic.css`: hides common ad placements.
+- `content/video.js`: skip opening and resume playback.
+- `stubs/`: replacement scripts for `adsbygoogle`, GPT, and FuckAdBlock.
+- `popup/`: extension interface.
+- `icons/`: extension icons.
 
 ## Tests
 
-Les tests des utilitaires de domaines utilisent le runner intégré à Node.js :
+Domain utility tests use the Node.js built-in test runner:
 
 ```sh
 node --test tests/domain-utils.test.js
 ```
 
-## Pistes d’évolution
+## Future improvements
 
-- Compléter `rules/ads.json` avec les domaines repérés dans le journal d’activité ou dans l’onglet Réseau des DevTools.
-- Importer une liste comme EasyList après conversion au format DNR.
-- Pour une prise en charge de Firefox, adapter les APIs utilisées et ajouter `browser_specific_settings`. La valeur `world: "MAIN"` de `registerContentScripts` nécessite Firefox 128 ou une version ultérieure.
+- Add domains to `rules/ads.json` based on the activity log or the DevTools Network panel.
+- Import a list such as EasyList after converting it to the DNR format.
+- To support Firefox, adapt the APIs in use and add `browser_specific_settings`. The `world: "MAIN"` option for `registerContentScripts` requires Firefox 128 or later.
